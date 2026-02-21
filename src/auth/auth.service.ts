@@ -36,8 +36,12 @@ export class AuthService {
         const hash = await bcrypt.hash(registerDto.password, salt);
 
         const newUser = await this.usersService.create({
-            ...registerDto,
+            email: registerDto.email,
             passwordHash: hash,
+            profile: {
+                name: registerDto.name,
+            },
+            role: registerDto.role || 'user',
         });
 
         return this.login(newUser);
